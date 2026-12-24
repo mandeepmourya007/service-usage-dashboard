@@ -14,6 +14,10 @@ python3 app.py
 
 Then open <http://127.0.0.1:8000>. The app uses only the Python standard library. Set `USAGE_DATA_PATH` to point at a different JSON file when needed. The default source is the included `data/service-usage.json`.
 
+## Deploy on Render
+
+The root `render.yaml` defines a Python web service, runs a compile check during build, starts the app with Render's `PORT`, and checks `/healthz`. Connect the GitHub repository to Render and deploy the Blueprint. Auto deploy is enabled for pushes to the linked branch.
+
 ## API
 
 `GET /api/usage` returns summary metrics, known services, daily service rows, and the worsening-service insight. Optional query parameters are `service`, `start`, `end`, and `search`. Search checks service and region names.

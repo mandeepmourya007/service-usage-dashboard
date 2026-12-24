@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: service-usage-dashboard
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q app.py backend
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    autoDeploy: true
