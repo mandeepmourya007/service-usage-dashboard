@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8"><title>Service Usage | Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/visualizations.css"><link rel="stylesheet" href="/simple-ui.css"><link rel="stylesheet" href="/comparison.css">
+</head>
+<body>
+  <div class="shell">
+    <main id="overview">
+      <header class="topbar"><a class="brand" href="/" aria-label="Service usage dashboard"><span class="brand-mark">N</span><span>northstar<span class="brand-sub">SERVICE USAGE</span></span></a><span class="date-stamp" id="updated">Loading data…</span></header>
+      <section class="content">
+        <div class="heading-row"><div><div class="eyebrow">OPERATIONS / USAGE</div><h1>Service overview</h1><p class="subtitle">A clear view of usage, reliability, and spend across your services.</p></div><button id="refresh" class="refresh"><span>↻</span> Refresh data</button></div>
+        <section id="alert" class="alert-card" hidden aria-live="polite"></section>
+        <section class="metrics" aria-label="Usage summary">
+          <article class="metric-card"><div class="metric-top"><span>Total requests</span><span class="metric-icon blue">↗</span></div><strong id="requests" class="metric-value">—</strong><div class="metric-foot">Across selected period</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Error rate</span><span class="metric-icon amber">!</span></div><strong id="error-rate" class="metric-value">—</strong><div class="metric-foot"><span id="errors-count">—</span> failed requests</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Total spend</span><span class="metric-icon green">$</span></div><strong id="spend" class="metric-value">—</strong><div class="metric-foot">USD · Across selected period</div></article>
+        </section>
+        <section class="panel trend-panel" aria-labelledby="trend-title">
+          <div class="panel-heading"><div><h2 id="trend-title">Usage over time</h2><p>Daily request volume and error rate for the current selection</p></div><span class="chart-help" title="Bars show total requests per day. The line shows errors divided by requests, as a percentage.">How to read this chart ⓘ</span></div>
+          <div class="chart-legend"><span><i class="legend-bar"></i>Requests per day</span><span><i class="legend-line"></i>Error rate</span></div>
+          <div id="trend-chart" class="trend-chart"></div>
+          <p id="trend-summary" class="chart-summary"></p>
+        </section>
+        <section class="panel comparison-panel" aria-labelledby="comparison-title">
+          <div class="panel-heading"><div><h2 id="comparison-title">Compare services</h2><p>See which services contribute most across the selected period</p></div></div>
+          <div class="comparison-controls" role="group" aria-label="Choose service comparison metric">
+            <button class="comparison-choice selected" data-metric="requests" aria-pressed="true">Requests</button>
+            <button class="comparison-choice" data-metric="error_rate" aria-pressed="false">Error rate</button>
+            <button class="comparison-choice" data-metric="spend" aria-pressed="false">Spend</button>
+          </div>
+          <p class="comparison-help">Longer bars indicate a higher value. Error rate is weighted by request volume.</p>
+          <div id="service-comparison" class="service-comparison"></div>
+        </section>
+        <section class="panel" id="services">
+          <div class="panel-heading"><div><h2>Service activity</h2><p>Daily usage and reliability by service</p></div><span id="row-count" class="count-pill">—</span></div>
+          <div class="filters">
+            <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search services or regions" aria-label="Search services or regions"></label>
+            <label class="select-wrap"><span>Service</span><select id="service" aria-label="Filter by service"><option value="">All services</option></select></label>
+            <label class="date-wrap"><span>From</span><input id="start" type="date" aria-label="Start date"></label>
+            <label class="date-wrap"><span>To</span><input id="end" type="date" aria-label="End date"></label>
+            <button id="clear" class="clear-button">Clear</button>
+          </div>
+          <div id="status" class="status" role="status" hidden></div>
+          <div class="table-scroll"><table><thead><tr><th>Service</th><th>Date</th><th>Requests</th><th>Error rate</th><th>p95 latency</th><th>Spend</th></tr></thead><tbody id="table-body"></tbody></table></div>
+          <div id="empty" class="empty" hidden><span>⌕</span><strong>No matching usage found</strong><p>Try adjusting your filters or search.</p></div>
+          <div id="pagination" class="pagination" hidden><span id="page-info"></span><div><button id="previous-page" class="page-button">← Previous</button><button id="next-page" class="page-button">Next →</button></div></div>
+          <div class="table-foot"><span>Each row represents one service on one day</span><span>p95 is the daily 95th percentile latency; unavailable when source data is missing</span></div>
+        </section>
+        <footer>Usage data is aggregated from the last 30 days <span>·</span> All times in UTC</footer>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body></html>
