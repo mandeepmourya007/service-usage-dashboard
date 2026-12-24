@@ -10,7 +10,7 @@ import sqlite3
 import tempfile
 import threading
 
-DEFAULT_DATA_PATH = Path("/Users/mandeep/Downloads/service-usage.json")
+DEFAULT_DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "service-usage.json"
 
 
 class UsageRepository:

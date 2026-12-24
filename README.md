@@ -12,7 +12,7 @@ From this directory, run:
 python3 app.py
 ```
 
-Then open <http://127.0.0.1:8000>. The app uses only the Python standard library. Set `USAGE_DATA_PATH` to point at a different JSON file when needed. The default source is `/Users/mandeep/Downloads/service-usage.json`.
+Then open <http://127.0.0.1:8000>. The app uses only the Python standard library. Set `USAGE_DATA_PATH` to point at a different JSON file when needed. The default source is the included `data/service-usage.json`.
 
 ## API
 
@@ -34,7 +34,7 @@ The backend reads the top-level JSON array in 64 KiB chunks into a temporary SQL
 
 ## Data handling
 
-Service names are lowercased, exact duplicate records are dropped, missing or invalid p95 values are represented as unavailable, and negative costs are excluded from totals. Request and error counts are retained. On the supplied data this merges the `Payments-API` capitalization variant into `payments-api`, removes one identical repeated row, excludes one negative cost, and handles two missing latency values.
+The included dataset is the supplied 30-day service usage file. Service names are lowercased, exact duplicate records are dropped, missing or invalid p95 values are represented as unavailable, and negative costs are excluded from totals. Request and error counts are retained. On this data the app merges the `Payments-API` capitalization variant into `payments-api`, removes one identical repeated row, excludes one negative cost, and handles two missing latency values.
 
 ## One improvement I would make next
 
